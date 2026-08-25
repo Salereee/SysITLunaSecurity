@@ -652,6 +652,51 @@ function initImageCarouselWithRetry(attempt = 0) {
 }
 
 /* ------------------------------------------------------------
+   Acciones flotantes (llamada / WhatsApp)
+   Solo deben ocupar espacio funcional en Nosotros, Aliados y Tienda;
+   en el resto de secciones estorban sin aportar nada.
+   ------------------------------------------------------------ */
+
+function initFloatingActionsVisibility() {
+  const floatingActions = document.querySelector('.floating-actions');
+  const targetSections = Array.from(
+    document.querySelectorAll('#nosotros, #afiliados, #tienda')
+  );
+
+  if (!floatingActions || !targetSections.length) {
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    // Sin soporte: mejor mostrarlas siempre que ocultarlas para siempre.
+    floatingActions.classList.add('is-visible');
+    return;
+  }
+
+  const visibleSections = new Set();
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleSections.add(entry.target);
+        } else {
+          visibleSections.delete(entry.target);
+        }
+      });
+
+      floatingActions.classList.toggle(
+        'is-visible',
+        visibleSections.size > 0
+      );
+    },
+    { threshold: 0, rootMargin: '-45% 0px -45% 0px' }
+  );
+
+  targetSections.forEach((section) => observer.observe(section));
+}
+
+/* ------------------------------------------------------------
    Bootstrap
    ------------------------------------------------------------ */
 
@@ -665,6 +710,7 @@ function bootstrapUI() {
   bootstrapped = true;
 
   initImageCarouselWithRetry();
+  initFloatingActionsVisibility();
 
   // El corte por línea depende de la métrica final de la fuente: esperamos
   // a que cargue, con un tope para no dejar el contenido oculto si falla.

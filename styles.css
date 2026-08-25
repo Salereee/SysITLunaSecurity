@@ -589,12 +589,28 @@ svg {
    ============================================================ */
 
 .hero {
+    min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: clamp(6.5rem, 12vh, 8.5rem);
+    padding-top: calc(var(--anchor-offset) + clamp(0.5rem, 3vh, 1.5rem));
     padding-bottom: clamp(3rem, 6vh, 4.5rem);
+}
+
+/* Pantallas bajas (celulares en horizontal, laptops chicas):
+   se prioriza que se vea todo el contenido sobre forzar el 100% del viewport. */
+@media (max-height: 700px) {
+    .hero {
+        min-height: auto;
+        padding-top: calc(var(--anchor-offset) + 12px);
+        padding-bottom: clamp(2rem, 5vh, 3rem);
+    }
+
+    .hero-visual {
+        min-height: 260px;
+    }
 }
 
 .hero-grid {
@@ -1578,6 +1594,17 @@ svg {
     max-width: calc(100vw - 12px);
     contain: layout paint;
     transform: translateZ(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-soft);
+}
+
+/* Solo ocupan espacio funcional (clicable) en las secciones donde
+   tienen sentido: Nosotros, Aliados y Tienda. En el resto quedan
+   ocultos para no robar espacio de la pantalla. */
+.floating-actions.is-visible {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 @supports (width: 100dvw) {
