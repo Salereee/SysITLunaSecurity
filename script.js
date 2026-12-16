@@ -18,16 +18,29 @@
     if (!hasGsap || !h1 || reduced) { html.classList.add("g-done"); return; }
     var rest = $$(".hero .hero__lead, .hero .btn-row");
     var photo = $(".hero .hero__media > img");
-    var split = window.SplitText ? SplitText.create(h1, { type: "lines", mask: "lines" }) : null;
-    var tl = gsap.timeline({
-      defaults: { ease: "expo.out" },
-      onComplete: function () { if (split) split.revert(); gsap.set(rest, { clearProps: "transform,opacity,visibility" }); }
-    });
-    if (split) tl.from(split.lines, { yPercent: 110, duration: 0.8, stagger: 0.08 }, 0);
-    else tl.from(h1, { y: 16, autoAlpha: 0, duration: 0.7 }, 0);
-    tl.from(rest, { y: 14, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: "power3.out" }, 0.38);
-    html.classList.add("g-done");
-    if (photo && hasST) {
+    var split = null, tl = null, finished = false;
+    /* whatever happens (a slow font, a throttled tab), the hero ends up whole and unclipped */
+    function finish() {
+      if (finished) return;
+      finished = true;
+      if (tl) tl.kill();
+      if (split) split.revert();
+      gsap.set([h1].concat(rest), { clearProps: "transform,opacity,visibility" });
+      html.classList.add("g-done");
+    }
+    function run() {
+      if (finished) return;
+      split = window.SplitText ? SplitText.create(h1, { type: "lines" }) : null;
+      tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: finish });
+      if (split) tl.from(split.lines, { y: 28, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0);
+      else tl.from(h1, { y: 16, autoAlpha: 0, duration: 0.7 }, 0);
+      tl.from(rest, { y: 14, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: "power3.out" }, 0.3);
+      html.classList.add("g-done");
+    }
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 900); })]).then(run, run);
+    setTimeout(finish, 3500);
+    if (photo && hasST && window.matchMedia("(min-width: 1024px)").matches) {
       gsap.set(photo, { scale: 1.12, yPercent: -4 });
       gsap.to(photo, { yPercent: 4, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 } });
     }
