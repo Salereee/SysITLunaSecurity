@@ -178,3 +178,26 @@ html body footer.closing > .wrap { display: grid; gap: clamp(48px, 6vw, 96px); }
   html body main > .hero { min-height: 0; padding-bottom: var(--s-6); }
   #clientes .rows__value, .hero .rows__value { width: 100%; max-width: none; justify-self: stretch; }
 }
+
+/* ---------- iPhone and other phones: everything a size smaller ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 639px) {
+  :root { --t-h2: 24px; --t-body: 15px; --t-lead: 15px; --t-card: 16px; --hgap: 20px; --btn-h: 44px; }
+  body { font-size: 15px; }
+  html body .hero h1 { font-size: 32px; line-height: 1.05; }
+  html body .hero .hero__lead { font-size: 15px; line-height: 1.5; }
+  html body .hero--split .hero__media { aspect-ratio: 16 / 10; margin-top: var(--s-4); }
+  html body main > .hero { padding-bottom: var(--s-5); }
+  html body .btn { min-height: 44px; font-size: 15px; padding-inline: 20px; }
+  html body .btn-row { gap: var(--s-2); }
+  html body main > section.section:not(.hero) { padding-block: 40px; }
+  html body footer.closing { padding-block: 40px 28px; }
+  .services__step h3 { font-size: 16px; }
+  .services__step p { font-size: 14px; }
+  .services__step { grid-template-columns: minmax(0, 1fr) 88px; }
+  .products .rows > li { grid-template-columns: 80px minmax(0, 1fr); }
+  .products .rows > li > .prow__thumb { width: 80px; height: 80px; }
+  .products .rows > li > p { font-size: 14px; }
+  .nav__logo { font-size: 17px; }
+  .fab__btn { width: 44px; height: 44px; }
+}

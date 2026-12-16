@@ -7,7 +7,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasGsap = !!window.gsap;
   var hasST = hasGsap && !!window.ScrollTrigger;
-  if (hasST) gsap.registerPlugin(ScrollTrigger);
+  if (hasST) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
   if (hasGsap && window.SplitText) gsap.registerPlugin(SplitText);
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -50,7 +50,7 @@
   function reveals() {
     if (!hasST || reduced) return;
     var groups = [
-      ".section-head", ".services__step", ".clients-logos", ".rows > li", ".product-frame", ".steps > li", ".quote",
+      ".section-head", ".clients-logos", ".rows > li", ".product-frame", ".steps > li", ".quote",
       ".closing__cta", ".closing__links"
     ];
     $$(groups.join(",")).forEach(function (el) {
@@ -69,6 +69,18 @@
     var sec = $("#servicios");
     if (!hasST || !sec || reduced) return;
     var mm = gsap.matchMedia();
+    /* phone and tablet: each service is drawn in by the scroll itself (scrubbed): its words rise, its photo is wiped in and settles */
+    mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", function () {
+      $$(".services__step", sec).forEach(function (step) {
+        var photo = $(".services__photo", step), img = photo && $("img", photo);
+        var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: step, start: "top 90%", end: "top 45%", scrub: 0.6 } });
+        tl.from([$("h3", step), $("p", step)], { y: 26, autoAlpha: 0, stagger: 0.15, duration: 1 }, 0);
+        if (photo) {
+          tl.from(photo, { clipPath: "inset(0% 0% 100% 0% round 14px)", duration: 1.2 }, 0);
+          tl.from(img, { scale: 1.4, duration: 1.6 }, 0);
+        }
+      });
+    });
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", function () {
       var steps = $$(".services__step", sec);
       var imgs = $$(".services__stage img", sec);
