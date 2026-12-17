@@ -1,0 +1,205 @@
+/* SysIT Luna Security: page CSS on top of the kit (assets/system.css, layout.css, motion.css).
+   Colour comes from the client's logo (navy and blue on a near-white ground); one sans family, Onest. */
+
+/* ---------- bar: the client's logo beside the name ---------- */
+html { scroll-padding-top: calc(var(--nav, 72px) + 8px); }
+.nav__logo img { width: 28px; height: 28px; border-radius: 6px; }
+.footer .nav__logo img { width: 32px; height: 32px; }
+@media (max-width: 519px) { .nav .logo-long { display: none; } }
+@media (max-width: 359px) {
+  .nav__actions .btn { padding-inline: var(--s-3); font-size: 14px; }
+  .nav .logo-short { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav__logo img { width: 24px; height: 24px; }
+}
+
+/* ---------- sections follow the content and the screen width, not a fixed count of screens ---------- */
+html body main > section.section:not(.hero),
+html body footer.closing {
+  height: auto; min-height: 0; display: block;
+  padding-block: clamp(64px, 9vw, 128px);
+}
+html body main > section.section:not(.hero) > .wrap,
+html body footer.closing > .wrap { height: auto; }
+html body footer.closing > .wrap { display: grid; gap: clamp(48px, 6vw, 96px); }
+.section-head { margin-bottom: clamp(32px, 4vw, 56px); }
+
+/* ---------- hero ---------- */
+@media (max-width: 1023px) {
+  html body .hero--split .hero__media { flex: none; height: auto; aspect-ratio: 4 / 3; min-height: 0; margin-top: var(--s-6); }
+  html body .hero--split .hero__media > img { object-position: 80% 45%; }
+}
+/* GSAP entrance: the words wait a moment for script.js, never past 1.6 s */
+@media (prefers-reduced-motion: no-preference) {
+  html.g-enter:not(.g-done) .hero h1,
+  html.g-enter:not(.g-done) .hero .hero__lead,
+  html.g-enter:not(.g-done) .hero .btn-row { visibility: hidden; }
+}
+
+/* ---------- services: stacked on a phone and a tablet, pinned with GSAP on a desktop ---------- */
+.services__steps { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-8, 64px); }
+.services__step { display: grid; gap: var(--s-3); align-content: start; }
+.services__step h3 { font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.services__step p { color: var(--ink); max-width: 46ch; }
+.services__photo { margin: var(--s-4) 0 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); }
+.services__photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
+.services__stage { display: none; }
+@media (min-width: 640px) {
+  .services__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+}
+@media (min-width: 1024px) {
+  /* pinned (script.js adds .is-pinned): one text column, one stage, a service open at a time */
+  html body main section.section.services.is-pinned:not(.hero) { padding-block: var(--s-6); }
+  html body main section.section.services.is-pinned:not(.hero) > .wrap.services__grid { min-height: calc(var(--app-h, 100svh) - var(--nav, 72px) - 2 * var(--s-6)); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: center; grid-template-rows: minmax(0, 1fr); }
+  .services.is-pinned .services__text { grid-column: 1 / span 5; }
+  .services.is-pinned .services__steps { grid-template-columns: 1fr; gap: var(--s-4); margin-top: var(--s-6); }
+  .services.is-pinned .services__step { padding-left: var(--s-5); border-left: 2px solid var(--line); transition: border-color 300ms var(--ease); }
+  .services.is-pinned .services__step h3 { color: var(--muted); transition: color 300ms var(--ease); }
+  .services.is-pinned .services__step p { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms var(--ease), opacity 300ms var(--ease); }
+  .services.is-pinned .services__step p > span { min-height: 0; overflow: hidden; }
+  .services.is-pinned .services__step.is-on { border-left-color: var(--action); }
+  .services.is-pinned .services__step.is-on h3 { color: var(--ink); }
+  .services.is-pinned .services__step.is-on p { grid-template-rows: 1fr; opacity: 1; }
+  .services.is-pinned .services__photo { display: none; }
+  .services.is-pinned .services__stage { display: block; position: relative; grid-column: 7 / -1; height: min(760px, calc(var(--app-h, 100svh) - var(--nav, 72px) - 2 * var(--s-6) - 24px)); width: 100%; justify-self: end; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .services.is-pinned .services__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+}
+
+/* ---------- clients ---------- */
+.brands-label { margin-bottom: calc(-1 * var(--s-3)); color: var(--muted); }
+.clients-logos { margin: 0; padding: var(--s-6); background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; place-items: center; aspect-ratio: 11 / 12; width: 100%; }
+.clients-logos img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 1023px) { .clients-logos { max-width: 560px; margin: var(--s-6) auto 0; } }
+
+/* ---------- products: rows with a frame on a desktop, cards with their own photo on a phone ---------- */
+.product-frame { --ratio: 82%; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.product-frame > .frame__img { object-fit: contain !important; padding: var(--s-6); }
+.products .rows__value .link { white-space: nowrap; }
+.prow__thumb { display: none; }
+@media (max-width: 1023px) {
+  .product-frame { display: none; }
+  .products .rows > li { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-5); }
+  .products .rows > li:first-child { padding-top: var(--s-5); }
+  .products .rows__value { grid-column: 1; grid-row: auto; text-align: left; }
+  .prow__thumb { display: block; width: 100%; max-width: 360px; aspect-ratio: 1 / 1; object-fit: contain; padding: var(--s-4); margin: 0 auto var(--s-3); background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+}
+
+/* ---------- quote section ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); counter-reset: step; }
+.steps > li { display: grid; gap: var(--s-2); justify-items: start; counter-increment: step; }
+.steps > li::before { content: counter(step); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line-strong); font: 500 var(--t-small)/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.steps h3 { font: 500 var(--t-body)/1.4 var(--font-text); margin: 0 0 var(--s-1); }
+.steps p { color: var(--ink); max-width: 46ch; }
+.quote > * { grid-column: 1 / -1; }
+.quote fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.quote legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+.quote legend .muted { font-weight: 400; }
+.choices { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.choice { position: relative; display: inline-flex; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.choice span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-5);
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: #fff;
+  font: 400 var(--t-body)/1 var(--font-text); color: var(--ink); cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.choice span:hover { border-color: var(--ink); }
+.choice input:checked + span { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.choice input:focus-visible + span { outline: 2px solid var(--action); outline-offset: 2px; }
+.quote__preview { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5); border-left: 2px solid var(--action); background: #fff; border-radius: 0 var(--r-md) var(--r-md) 0; }
+.quote__preview output { font-size: var(--t-body); line-height: 1.5; color: var(--ink); }
+.field :is(input, select, textarea) { background: #fff; }
+
+/* ---------- inner pages: a product shot or the client logos stand whole in the hero's frame ---------- */
+.hero__media--product, .hero .clients-logos { background: #fff; border: 1px solid var(--line); }
+.hero__media--product > img { object-fit: contain !important; padding: var(--s-7); }
+.hero .clients-logos { aspect-ratio: auto; height: 100%; padding: var(--s-6); }
+@media (max-width: 1023px) { .hero .clients-logos { height: auto; aspect-ratio: 1 / 1; } .hero__media--product > img { padding: var(--s-5); } }
+
+/* ---------- floating contact: WhatsApp and call, bottom left (hidden over the hero and the footer) ---------- */
+.fab { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ink); box-shadow: 0 8px 28px rgba(15, 34, 51, .24); opacity: 0; visibility: hidden; }
+.fab__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-width: 44px; min-height: 44px; padding: 0 var(--s-4); border-radius: 999px; font: 500 15px/1 var(--font-text); color: #fff; text-decoration: none; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.fab__btn svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.fab__btn--wa { background: #fff; color: var(--ink); }
+.fab__btn--wa:hover { background: #e7edf1; }
+.fab__btn--call:hover { background: #1d3a52; }
+.fab__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.fab__btn--wa:focus-visible { outline-color: var(--action); }
+/* on any phone the two buttons are round icons; the words stay for screen readers */
+@media (max-width: 639px) {
+  .fab__btn { padding: 0; width: 48px; height: 48px; }
+  .fab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* a phone: lists read as one left column; the form keeps its distance from the steps */
+@media (max-width: 639px) {
+  #clientes .rows > li, .hero .rows > li { grid-template-columns: minmax(0, 1fr); }
+  #clientes .rows__value, .hero .rows__value { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; }
+}
+@media (max-width: 1023px) { .quote { margin-top: var(--s-7); } }
+
+/* ---------- phone and tablet: compact rows with a small photo, so the page reads like the desktop one, only narrower ---------- */
+@media (max-width: 1023px) {
+  .products .rows > li { grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); align-items: start; padding-block: var(--s-4); }
+  .products .rows > li:first-child { padding-top: var(--s-4); }
+  .products .rows > li > * { grid-column: 2; }
+  .products .rows > li > .prow__thumb { grid-column: 1; grid-row: 1 / span 3; width: 96px; max-width: none; height: 96px; aspect-ratio: auto; margin: 0; padding: var(--s-2); border-radius: var(--r-md); }
+  .products .rows__name { grid-row: 1; }
+  .products .rows > li > p { grid-row: 2; font-size: 15px; line-height: 1.45; }
+  .products .rows__value { grid-column: 2; grid-row: 3; text-align: left; }
+}
+@media (max-width: 639px) {
+  :root { --t-h2: 26px; --t-lead: 16px; --head-gap: 24px; }
+  html body main > section.section:not(.hero) { padding-block: 48px; }
+  html body footer.closing { padding-block: 48px 32px; }
+  html body footer.closing > .wrap { gap: 40px; }
+  .section-head { margin-bottom: 24px; gap: var(--s-3); }
+  .section-head p { font-size: 16px; line-height: 1.5; }
+  html body .hero--split .hero__media { aspect-ratio: 4 / 3; margin-top: var(--s-5); }
+
+  /* services: the photo sits beside its words */
+  .services__steps { margin-top: var(--s-5); gap: var(--s-5); }
+  .services__step { grid-template-columns: minmax(0, 1fr) 104px; column-gap: var(--s-4); row-gap: var(--s-2); align-items: start; }
+  .services__step h3 { grid-column: 1; grid-row: 1; font-size: 17px; }
+  .services__step p { grid-column: 1; grid-row: 2; font-size: 15px; line-height: 1.45; }
+  .services__photo { grid-column: 2; grid-row: 1 / span 2; margin: 0; aspect-ratio: 1 / 1; border-radius: var(--r-md); }
+
+  #clientes .rows > li { padding-block: var(--s-3); }
+  .clients-logos { max-width: 300px; padding: var(--s-4); margin-top: var(--s-5); }
+
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+  .steps p { font-size: 14px; line-height: 1.4; }
+  .quote { margin-top: var(--s-6); gap: var(--s-3); }
+  .choice span { min-height: 40px; padding: 0 var(--s-4); font-size: 15px; }
+  .quote__preview { padding: var(--s-3) var(--s-4); }
+
+  .closing .btn--xl { min-height: 52px; font-size: 17px; }
+  .footer__lede { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .footer__col h3 { margin-bottom: var(--s-2); }
+}
+@media (max-width: 639px) {
+  html body main > .hero { min-height: 0; padding-bottom: var(--s-6); }
+  #clientes .rows__value, .hero .rows__value { width: 100%; max-width: none; justify-self: stretch; }
+}
+
+/* ---------- iPhone and other phones: everything a size smaller ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 639px) {
+  :root { --t-h2: 24px; --t-body: 15px; --t-lead: 15px; --t-card: 16px; --hgap: 20px; --btn-h: 44px; }
+  body { font-size: 15px; }
+  html body .hero h1 { font-size: 32px; line-height: 1.05; }
+  html body .hero .hero__lead { font-size: 15px; line-height: 1.5; }
+  html body .hero--split .hero__media { aspect-ratio: 16 / 10; margin-top: var(--s-4); }
+  html body main > .hero { padding-bottom: var(--s-5); }
+  html body .btn { min-height: 44px; font-size: 15px; padding-inline: 20px; }
+  html body .btn-row { gap: var(--s-2); }
+  html body main > section.section:not(.hero) { padding-block: 40px; }
+  html body footer.closing { padding-block: 40px 28px; }
+  .services__step h3 { font-size: 16px; }
+  .services__step p { font-size: 14px; }
+  .services__step { grid-template-columns: minmax(0, 1fr) 88px; }
+  .products .rows > li { grid-template-columns: 80px minmax(0, 1fr); }
+  .products .rows > li > .prow__thumb { width: 80px; height: 80px; }
+  .products .rows > li > p { font-size: 14px; }
+  .nav__logo { font-size: 17px; }
+  .fab__btn { width: 44px; height: 44px; }
+}

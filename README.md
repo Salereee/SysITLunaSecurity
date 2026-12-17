@@ -41,34 +41,35 @@ Es un sitio estático, hecho con HTML, CSS y JavaScript, sin frameworks ni proce
 
 ## Tecnologías
 
-- HTML5, CSS3 y JavaScript sin frameworks ni proceso de build: una hoja de estilos (`css/sysit.css`) y un script ligero (`js/sysit.js`).
-- Diseño adaptable a celular, tableta y computadora, con los colores del logotipo.
-- Accesible: navegación con teclado, enlace para saltar al contenido, textos alternativos y respeto a "reducir movimiento".
-- SEO técnico: títulos y descripciones por página, canonical, Open Graph, datos estructurados (LocalBusiness, FAQPage y BreadcrumbList), `robots.txt` y `sitemap.xml`.
-- Cotizador que arma el mensaje de WhatsApp.
-- Cabeceras de seguridad y caché en `_headers` (Cloudflare Pages).
+- HTML5, CSS3 y JavaScript.
+- Diseño adaptable a celular, tableta y computadora.
+- Animaciones con GSAP y ScrollTrigger.
+- Tipografías de Google Fonts: Gabarito, Manrope e Inter.
+- SEO técnico: `robots.txt`, `sitemap.xml` y canonical por página.
 - Publicado en dominio propio: sysitseguridad.com.mx.
 
 ## Estructura
 
 ```
 SysITLunaSecurity/
-├── index.html              # Inicio: servicios, clientes, productos, cotizador y preguntas
+├── 1.jpg
+├── 2.jpg
+├── 3.jpg
+├── 4.jpg
+├── afiliados.html          # Aliados
+├── Afiliados.jpg
+├── assets/
+├── docs/                   # Imágenes de este README
+├── index.html              # Página principal
+├── LogoColorTransparente.ico
+├── LogoColorTransparente.png
 ├── productos.html          # Catálogo
-├── afiliados.html          # Clientes y marcas
-├── 404.html                # Página no encontrada
-├── css/sysit.css           # Estilos
-├── js/sysit.js             # Menú, animaciones al hacer scroll y cotizador
-├── img/                    # Imágenes en WebP (dos tamaños cada una)
-├── _headers                # Cabeceras para Cloudflare Pages
-├── robots.txt
-├── sitemap.xml
-└── docs/                   # Imágenes de este README
+├── robots.txt              # Reglas para buscadores
+├── script.js               # Interacciones y animaciones
+├── sitemap.xml             # Mapa del sitio
+├── styles.css              # Estilos
+└── white.jpg
 ```
-
-## Cambiar una imagen
-
-Cada foto vive en `img/` en dos tamaños (por ejemplo `alarmas-480.webp` y `alarmas-960.webp`). Para reemplazarla, guarda la nueva en WebP con el mismo nombre y los mismos anchos.
 
 ## Créditos
 

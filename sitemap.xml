@@ -7,15 +7,15 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sysitseguridad.com.mx/productos.html</loc>
+    <loc>https://sysitseguridad.com.mx/productos</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sysitseguridad.com.mx/afiliados.html</loc>
+    <loc>https://sysitseguridad.com.mx/afiliados</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
   </url>
 </urlset>
